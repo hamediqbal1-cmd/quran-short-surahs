@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3026">
+<title>مصحف همراه | آلبوم سوره‌های قرآن کریم</title>
+<style>
+:root{--forest:#0b3026;--forest2:#174b3b;--gold:#c9a85e;--paper:#fffaf0;--ink:#26382f;--muted:#748078}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#245b46 0,#0b3026 65%);font-family:Tahoma,"Noto Naskh Arabic",serif;color:var(--ink);min-height:100vh}
+header{color:#fff;text-align:center;padding:28px 15px 24px}.emblem{width:66px;height:66px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:auto;color:#e7cd8c;font-size:31px;box-shadow:0 0 0 5px #ffffff0a}
+h1{font-size:24px;color:#f1dda9;margin:12px 0 6px}header p{font-size:13px;color:#d3e1d8;margin:0}
+main{max-width:960px;margin:auto;padding:0 13px 34px}.sheet{background:var(--paper);border:1px solid #d7c18b;border-radius:22px;padding:18px;box-shadow:0 18px 48px #0004;position:relative}
+.sheet:before{content:"";position:absolute;inset:6px;border:1px solid #e7d9b7;border-radius:17px;pointer-events:none}
+h2{color:var(--forest);text-align:center;font-size:19px;margin:5px 0 16px}
+.search{width:100%;padding:12px 14px;border:1px solid #d8ccb0;border-radius:12px;background:#fffdf8;font:inherit;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.surah{position:relative;border:1px solid #dfd2b2;background:#fffdf8;border-radius:14px;padding:13px 7px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;transition:.16s}
+.surah:hover,.surah:focus{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 5px 14px #947b3a22;outline:none}
+.surah .no{font-size:11px;color:#9a814b}.surah .ar{font-size:23px;color:var(--forest);margin:7px 0}.surah .fa{font-size:12px;color:var(--muted)}
+.hint{text-align:center;color:var(--muted);font-size:12px;line-height:1.9;margin:15px 5px 0}
+#reader{display:none}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer}.plain{border:1px solid #cbb77e;background:#fffaf0;color:var(--forest);border-radius:10px;padding:9px 12px}
+.surahhead{text-align:center;padding:12px 8px 17px;border-bottom:1px solid #e5d9bd}.surahhead h2{font-size:27px;margin:8px 0}.small{font-size:12px;color:var(--muted)}
+.bism{display:block;font-size:27px;line-height:2;color:var(--forest);margin:18px auto 22px;padding:10px 12px;max-width:560px;background:#f3eddd;border:1px solid #d9c58f;border-radius:14px;box-shadow:inset 0 0 0 4px #fffaf0;text-align:center}.ayahs{padding:18px 3px 10px;border-top:2px solid #d9c58f;margin-top:8px}
+.audioBox{margin:15px 0;padding:13px;background:#f3eddd;border:1px solid #e4d7b6;border-radius:13px;text-align:center}
+audio{width:100%;margin-top:9px}.audioBox p{margin:0;font-size:13px;color:#526257}
+.audio-note{font-size:11px;color:#7d806f;line-height:1.8;margin-top:5px}
+.ayahs{padding:10px 3px}.ayah{font-size:27px;line-height:2.25;text-align:justify;color:#173d2d;padding:9px 5px;border-bottom:1px dashed #e4dac2}
+.ayahnum{display:inline-grid;place-items:center;width:29px;height:29px;border:1px solid var(--gold);border-radius:50%;font-size:12px;color:#95722e;margin:0 5px}
+.transHead{text-align:center;color:#94712e;margin:20px 0 8px;font-size:16px}
+.transIntro{text-align:center;font-size:11px;color:var(--muted);line-height:1.9}
+.translation{background:#f3eedf;border-radius:11px;padding:10px 13px;margin:8px 0;line-height:2;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:9px;margin-top:16px}.nav button:disabled{opacity:.35;cursor:not-allowed}
+.status{text-align:center;color:var(--muted);font-size:13px;padding:14px;line-height:1.8}
+footer{text-align:center;color:#d0ded5;font-size:11px;line-height:1.9;padding:18px 14px}
+@media(max-width:480px){h1{font-size:21px}.sheet{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ayah{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="emblem">۞</div><h1>مصحف همراه</h1><p>آلبوم تلاوت و مطالعه سوره‌های قرآن کریم</p></header>
+<main>
+<section id="catalog" class="sheet">
+<h2>فهرست سوره‌ها</h2>
+<input id="search" class="search" type="search" placeholder="جستجوی نام سوره…" aria-label="جستجوی سوره">
+<div id="grid" class="grid"></div>
+<p class="hint">برای بازکردن صفحه سوره، روی نام آن کلیک کنید. متن عربی، ترجمه و تلاوت در صفحه جداگانه نمایش داده می‌شود.</p>
+</section>
+<section id="reader" class="sheet">
+<div class="toolbar"><button class="plain" id="back">↩ بازگشت به فهرست</button><span class="small" id="counter"></span></div>
+<div class="surahhead"><h2 id="surahName"></h2><div class="small" id="surahMeta"></div><div class="bism" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>
+<div class="audioBox"><p>تلاوت با صدای شیخ محمود خلیل الحصری</p><audio id="player" controls preload="none"></audio><div class="audio-note" id="audioStatus">برای پخش تلاوت، دکمه پخش را بزنید. اتصال اینترنت لازم است؛ تلاوت آیات به‌ترتیب پخش می‌شود.</div></div>
+<div id="loading" class="status">در حال دریافت متن سوره…</div>
+<div id="ayahs" class="ayahs"></div>
+<div id="translationArea" hidden><div class="transHead">ترجمه فارسی (موقت)</div><div class="transIntro">این ترجمه از نسخه فارسی موجود در سرویس قرآن‌کلاد گرفته شده است؛ ترجمه اختصاصی دری افغانستان نیست و در نسخه بعدی می‌توان آن را با ترجمه دری معتبر جایگزین کرد.</div><div id="translations"></div></div>
+<div class="nav"><button class="plain" id="prev">← سوره قبلی</button><button class="plain" id="next">سوره بعدی →</button></div>
+</section>
+</main>
+<footer>متن عربی و ترجمه از سرویس AlQuran Cloud دریافت می‌شود؛ پخش صوت نیز آنلاین است.<br>برای استفاده از این آلبوم، فایل را با مرورگر باز کنید و اینترنت را روشن نگه دارید.</footer>
+<script>
+const surahs=[
+[105,"الفيل","الفیل"],[106,"قريش","قریش"],[107,"الماعون","الماعون"],[108,"الكوثر","الکوثر"],[109,"الكافرون","الکافرون"],[110,"النصر","النصر"],[111,"المسد","المسد"],[112,"الإخلاص","الاخلاص"],[113,"الفلق","الفلق"],[114,"الناس","الناس"],
+[103,"العصر","العصر"],[102,"التكاثر","التکاثر"],[101,"القارعة","القارعه"],[100,"العاديات","العادیات"],[99,"الزلزلة","الزلزله"],[98,"البينة","البینه"],[97,"القدر","القدر"],[96,"العلق","العلق"],[95,"التين","التین"],[94,"الشرح","الشرح"],[93,"الضحى","الضحی"],[92,"الليل","اللیل"],[91,"الشمس","الشمس"],[90,"البلد","البلد"],[89,"الفجر","الفجر"],[88,"الغاشية","الغاشیه"],[87,"الأعلى","الاعلی"],[86,"الطارق","الطارق"],[85,"البروج","البروج"],[84,"الانشقاق","الانشقاق"],[83,"المطففين","المطففین"],[82,"الانفطار","الانفطار"],[81,"التكوير","التکویر"],[80,"عبس","عبس"],[79,"النازعات","النازعات"],[78,"النبأ","النبأ"]
+];
+const grid=document.getElementById('grid'),catalog=document.getElementById('catalog'),reader=document.getElementById('reader');
+let current=0;
+function renderGrid(filter=""){
+ grid.innerHTML="";
+ surahs.forEach((s,i)=>{
+  if(filter && !(s[1]+" "+s[2]+" "+s[0]).includes(filter))return;
+  const b=document.createElement('button');b.className='surah';
+  b.innerHTML=`<div class="no">سوره ${s[0]}</div><div class="ar">${s[1]}</div><div class="fa">${s[2]}</div>`;
+  b.addEventListener('click',()=>openSurah(i));grid.appendChild(b);
+ });
+}
+renderGrid();
+document.getElementById('search').addEventListener('input',e=>renderGrid(e.target.value.trim()));
+let audioAyahs=[], audioIndex=0, audioToken=0;
+const player=document.getElementById('player');
+const audioStatus=document.getElementById('audioStatus');
+function playAyahAt(index, token, autoPlay=false){
+ if(token!==audioToken || index>=audioAyahs.length){
+  if(token===audioToken) audioStatus.textContent='تلاوت این سوره به پایان رسید.';
+  return;
+ }
+ audioIndex=index;
+ const item=audioAyahs[index];
+ if(!item || !item.audio){ audioStatus.textContent='نشانی صوت این آیت دریافت نشد.'; return; }
+ player.src=item.audio;
+ audioStatus.textContent=`در حال آماده‌سازی آیت ${index+1} از ${audioAyahs.length}؛ برای آغاز پخش دکمه پخش را بزنید.`;
+ player.load();
+ if(autoPlay){ player.play().catch(()=>{audioStatus.textContent="برای آغاز پخش، دکمه پخش را لمس کنید.";}); }
+}
+player.addEventListener('ended',()=>{
+ if(audioIndex+1<audioAyahs.length) playAyahAt(audioIndex+1,audioToken,true);
+ else audioStatus.textContent='تلاوت این سوره به پایان رسید.';
+});
+player.addEventListener('error',()=>{
+ audioStatus.textContent='پخش صوت با مشکل روبه‌رو شد. اتصال اینترنت را بررسی کنید و دوباره سوره را باز کنید.';
+});
+async function openSurah(i){
+ current=i;catalog.style.display='none';reader.style.display='block';
+ const s=surahs[i], token=++audioToken;
+ audioAyahs=[];audioIndex=0;player.pause();player.removeAttribute('src');player.load();
+ document.getElementById('surahName').textContent=s[1];
+ document.getElementById('surahMeta').textContent=`شماره ${s[0]} قرآن کریم`;
+ document.getElementById('counter').textContent=`سوره ${i+1} از ${surahs.length}`;
+ document.getElementById('ayahs').innerHTML='';
+ document.getElementById('translations').innerHTML='';
+ document.getElementById('loading').hidden=false;
+ document.getElementById('loading').textContent='در حال دریافت متن سوره…';
+ document.getElementById('translationArea').hidden=true;
+ audioStatus.textContent='در حال دریافت تلاوت استاد حصری…';
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===surahs.length-1;
+ window.scrollTo({top:0,behavior:'smooth'});
+ try{
+  const [textResponse,audioResponse]=await Promise.all([
+   fetch(`https://api.alquran.cloud/v1/surah/${s[0]}/editions/quran-uthmani,fa.makarem`),
+   fetch(`https://api.alquran.cloud/v1/surah/${s[0]}/ar.husary`)
+  ]);
+  if(!textResponse.ok)throw Error('text-network');
+  const j=await textResponse.json();if(j.code!==200)throw Error('text-api');
+  const ar=j.data[0].ayahs,fa=j.data[1].ayahs;
+  document.getElementById('ayahs').innerHTML=ar.map(a=>`<span class="ayah">${a.text}<span class="ayahnum">${a.numberInSurah}</span></span>`).join('');
+  document.getElementById('translations').innerHTML=fa.map(a=>`<div class="translation"><b>${a.numberInSurah}.</b> ${a.text}</div>`).join('');
+  document.getElementById('translationArea').hidden=false;document.getElementById('loading').hidden=true;
+  if(audioResponse.ok){
+   const aj=await audioResponse.json();
+   if(aj.code===200 && aj.data && aj.data.ayahs) audioAyahs=aj.data.ayahs;
+  }
+  if(token!==audioToken)return;
+  if(audioAyahs.length){playAyahAt(0,token);}
+  else audioStatus.textContent='فهرست صوت استاد حصری دریافت نشد. لطفاً بعداً دوباره امتحان کنید.';
+ }catch(e){
+  if(token!==audioToken)return;
+  document.getElementById('loading').textContent='دریافت متن ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره سوره را انتخاب کنید.';
+  audioStatus.textContent='دریافت صوت موفق نشد؛ اتصال اینترنت را بررسی کنید.';
+ }
+}
+document.getElementById('back').onclick=()=>{document.getElementById('player').pause();reader.style.display='none';catalog.style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('prev').onclick=()=>{if(current>0)openSurah(current-1)};
+document.getElementById('next').onclick=()=>{if(current<surahs.length-1)openSurah(current+1)};
+</script>
+</body></html>
